@@ -1,73 +1,135 @@
-# Welcome to your Lovable project
+# Job Portal Admin Dashboard
 
-## Project info
+A modern admin interface for monitoring job imports, partner companies, and talent pipeline insights. Built with React, TypeScript, Vite, Tailwind CSS, and shadcn/ui components.
 
-**URL**: https://lovable.dev/projects/00a1749f-62a0-4e8b-b1f0-aa9ea99f94df
+## Table of Contents
 
-## How can I edit this code?
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [Available Scripts](#available-scripts)
+- [Project Structure](#project-structure)
+- [Key Pages](#key-pages)
+- [API Integration](#api-integration)
+- [Styling & UI Enhancements](#styling--ui-enhancements)
+- [Troubleshooting](#troubleshooting)
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- **Dashboard Overview**: Real-time import stats, queue health, and an import history table styled for rapid scanning.
+- **Jobs Directory**: Search, filter, and paginate job listings with card-based presentation and detail view.
+- **Job Insights**: Visual breakdown of job stats and queue metrics using interactive charts.
+- **Sample Companies Page**: Mock analytics for partner companies, including hiring momentum charts and skill badges.
+- **Talent Pipeline Page**: Demonstrates candidate funnel metrics, upcoming interactions, and conversion outlooks.
+- **Unified Top Navigation**: Responsive pill-style navigation with theme toggle, search, and avatar.
+- **Consistent Loaders**: Overlay loaders across all primary pages for cohesive feedback during async work.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/00a1749f-62a0-4e8b-b1f0-aa9ea99f94df) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Runtime**: Node.js (tested with v18+)
+- **Frontend**: React 18, TypeScript, Vite
+- **UI**: Tailwind CSS, shadcn/ui, lucide-react icons, Recharts
+- **State/Data**: Native hooks and custom API helpers
 
-**Use your preferred IDE**
+## Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js v18 or later (use [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) for easy version management)
+- npm (ships with Node.js)
 
-Follow these steps:
+### Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+# 1. Clone the repository
+git clone <your-repo-url>
+cd job-portal-project
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# 2. Install dependencies
+npm install
 
-# Step 3: Install the necessary dependencies.
-npm i
+# 3. Create environment file
+cp .env.example .env   # if the example file exists (otherwise see below)
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 4. Start the development server
 npm run dev
+
+# 5. Open the URL printed in the terminal (defaults to http://localhost:5173)
 ```
 
-**Edit a file directly in GitHub**
+### Environment Variables
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+The project reads API URLs from Vite-prefixed environment variables. Create a `.env` file in the project root and configure:
 
-**Use GitHub Codespaces**
+```env
+VITE_API_BASE_URL=https://job-portal-backend-tsdd.onrender.com
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- For job listings the app also calls `https://job-portal-backend-tsdd.onrender.com/api/jobs`.
+- Update these values if your backend lives elsewhere.
 
-## What technologies are used for this project?
+### Available Scripts
 
-This project is built with:
+```bash
+npm run dev       # Start the Vite dev server with hot-module replacement
+npm run build     # Create an optimized production build in /dist
+npm run preview   # Preview the production build locally
+npm run lint      # Run ESLint over the source files
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Project Structure
 
-## How can I deploy this project?
+```
+├─ public/              # Static assets served as-is
+├─ src/
+│  ├─ components/       # Reusable UI components (including PageLoader, navbar)
+│  ├─ lib/              # API helpers (jobsApi.ts, importApi.ts)
+│  ├─ pages/            # Route-level pages (Dashboard, Jobs, JobStats, Companies, Talent, etc.)
+│  ├─ hooks/            # Custom hooks (theme, mobile detection)
+│  ├─ main.tsx          # App bootstrap
+│  └─ App.tsx           # Route definitions and application shell
+├─ index.html           # Vite entry point
+├─ package.json         # Scripts and dependencies
+├─ tsconfig*.json       # TypeScript compiler configuration
+└─ README.md            # Project documentation (this file)
+```
 
-Simply open [Lovable](https://lovable.dev/projects/00a1749f-62a0-4e8b-b1f0-aa9ea99f94df) and click on Share -> Publish.
+## Key Pages
 
-## Can I connect a custom domain to my Lovable project?
+- `/` – **Dashboard**: Metrics cards, queue statistics, and stylized import history table.
+- `/jobs` – **Jobs Listing**: Search, filters, cards, pagination, and detail links.
+- `/jobs/:id` – **Job Details**: Full description view with action buttons.
+- `/jobs/stats` – **Job Insights**: Pie chart and stat cards summarizing import performance.
+- `/companies` – **Sample Companies**: Mock analytics highlighting partner hiring trends.
+- `/talent` – **Talent Pipeline**: Sample funnel metrics, upcoming events, and conversion summary.
 
-Yes, you can!
+## API Integration
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- Import data is retrieved via helper functions in `src/lib/importApi.ts`.
+- Jobs data is fetched through `src/lib/jobsApi.ts` with normalization to handle varying backend payloads.
+- Ensure your backend endpoints align with the expected routes:
+  - `GET /api/import/logs`
+  - `GET /api/import/stats`
+  - `GET /api/import/queue-stats`
+  - `POST /api/import/start`
+  - `GET /api/jobs`
+  - `GET /api/jobs/:id`
+  - `GET /api/jobs/stats/summary`
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Styling & UI Enhancements
+
+- Tailwind utility classes and CSS variables (see `src/index.css`) control the design system.
+- Theme toggle (light/dark) persists via `useTheme` hook.
+- Animated gradients, hover lifts, and loaders provide a polished feel throughout the app.
+
+## Troubleshooting
+
+- **404 Responses**: If the jobs or stats endpoints return 404, verify the backend URL in `.env` and check that the routes exist.
+- **CORS Issues**: Configure your backend to allow the dev server origin (`http://localhost:5173`).
+- **Port Conflicts**: Override Vite’s default port with `npm run dev -- --port=3000` if necessary.
+- **Type Errors**: Run `npm run lint` and review TypeScript diagnostics for hints.
+
+Happy building! 🎉
